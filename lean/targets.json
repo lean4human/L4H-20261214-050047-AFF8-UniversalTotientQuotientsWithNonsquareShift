@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-050047-AFF8-UniversalTotientQuotientsWithNonsquareShift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f44554da18901f2366bb52a42738ba22e7555e5ad863ab9bd93f9e20c6bf6e5a",
+      "source": {
+        "revision": "1235667867c92d01303694eb0b7b93558dcaa5ab",
+        "path": "README.md",
+        "sha256": "d9744e8576b56508ce20a3cb43eb90c9ec56c1631904c03dd24080445a96d62b",
+        "authors": [
+          "Weilin Zhang",
+          "Fengyuan Chen",
+          "Hongjian Li",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Section Three, page fifteen, opening question of Question Three dot Two.",
+        "prior_credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li and Pingzhi Yuan posed the general nonsquare shift question. Their Theorem One dot Two proves universal representation for the shift one and every pair of positive multipliers."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonsquare integer $t$, do there exist positive integers $k$ and $\\ell$ such that every positive rational number $q$ admits positive integers $m,n$ with $m^2-t>0$ and\n\n$$q = \\frac{\\varphi\\bigl(k(m^2-t)\\bigr)}{\\varphi(\\ell n^2)}.$$\n\nThe pair $(k,\\ell)$ may depend on $t$ and must work for every $q$. The witnesses $m,n$ may depend on $q$.",
+          "title": "Universal totient quotients with a nonsquare shift",
+          "value": "The question asks whether universal representation of positive rationals by totient quotients persists for every nonsquare shift when the multipliers are fixed for that shift."
+        },
+        "zh": {
+          "statement": "对于每个非平方整数 $t$，是否存在正整数 $k,\\ell$，使得每个正有理数 $q$ 都有正整数 $m,n$ 满足 $m^2-t>0$，且\n\n$$q = \\frac{\\varphi\\bigl(k(m^2-t)\\bigr)}{\\varphi(\\ell n^2)}.$$\n\n乘数对 $(k,\\ell)$ 可以依赖于 $t$，须对所有 $q$ 通用。表示所用的 $m,n$ 可以依赖于 $q$。",
+          "title": "非平方整数位移下欧拉函数商的普遍表示",
+          "value": "本题研究每个非平方整数位移能否配备一对固定乘数，使所得欧拉函数商覆盖全体正有理数。"
+        }
+      }
+    }
+  }
 }
