@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "t<0 一律满足非平方条件。t=0 因 a=0 被排除。正整数平方因其任一整数平方根被排除。",
+      "clause": "nonsquare-shift",
+      "conclusion": "每个非平方整数 t 都须满足其后的通用表示要求。",
+      "definitions": "∀ a : ℤ, a ^ 2 ≠ t 等价于 t 没有整数平方根。",
+      "dependencies": "整数幂、相等及其否定均采用 Mathlib 中的通常含义。",
+      "hypotheses": "在非平方条件下才要求存在乘数对。",
+      "nonvacuity": "t=−1 与 t=2 都使前件成立，目标包含负、正两侧的实际情况。",
+      "quantifiers": "原文 Let t 设定任意符合条件的整数。Lean 对 t 使用整数全称量词，并在蕴含前件对 a 使用整数全称量词。",
+      "scope_and_credit": "对应四位原作者在第一版第 15 页一般问句给出的位移范围。定理 1.2 的 t=1 和第 2 页回顾的 Krachun–Sun 情形 t=0 都是被前件排除的平方位移。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 和 l=1 属于允许选择，零乘数排除。q=1 在覆盖范围内，q≤0 无表示义务。",
+      "clause": "fixed-multipliers",
+      "conclusion": "对每个合格的 t 至少存在一对能服务全部 q>0 的正乘数。",
+      "definitions": "Lean 的 l 对应原文排版的 l 和双语题面中的 ℓ。q 取有理数域。",
+      "dependencies": "自然数正性、正有理数定义与量词次序足以表达固定乘数。",
+      "hypotheses": "k、l 均严格为正，普遍表示覆盖 q>0。",
+      "nonvacuity": "正乘数对的候选至少含 (1,1)。全称量词同时覆盖 1、2、1/2 等不同正有理数。",
+      "quantifiers": "先固定 t，再存在 k,l>0，随后对每个 q∈ℚ 且 q>0 提出表示要求。一对乘数可随 t 选择并对该 t 的全体 q 通用。",
+      "scope_and_credit": "对应第 15 页一般问句。下一问给定 t=−1 和 k=l=1，要求覆盖全部 q>0。一般命题在 t=−1 处仍允许选择其他乘数，固定乘数问成立可推出该位移处的存在乘数结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负位移自动满足移位正性，正位移要求足够大的 m。m²<t 时 Int.toNat 的截断值被正性条件排除，m²=t 被非平方条件排除。",
+      "clause": "positive-witnesses",
+      "conclusion": "每个正有理数的表示需提供可让等式两侧按原文定义计算的正整数见证。",
+      "definitions": "原文自然数只含正整数。Lean 对自然数类型 m,n 分别补严格正性，并在整数中计算 (m : ℤ)^2−t。",
+      "dependencies": "第 1 页 source.txt 第 28–29 行的自然数与欧拉函数定义说明正性条件。Lean 的 Int.toNat 在此对正整数精确保值。",
+      "hypotheses": "0<m、0<n 与 0<m²−t 都在存在见证内。由 k>0 可知移位正性正是分子欧拉函数的定义域要求。",
+      "nonvacuity": "m=|t|+1 总可满足移位正性，n=1 是允许的分母见证。",
+      "quantifiers": "在 t、k、l 和 q 给定后存在 m,n，两个见证均可依赖它们。",
+      "scope_and_credit": "对应第 15 页公式后的 m,n∈ℕ，并显式落实四位原作者在引言设定的定义域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "l>0 且 n>0 使 l·n²>0，φ(l·n²)>0。有理数除法只用非零分母。",
+      "clause": "totient-quotient",
+      "conclusion": "有理数 q 等于 φ(k(m²−t))/φ(l n²)，分子与分母的因子和括号与原 PDF 一致。",
+      "definitions": "Nat.totient 对应 φ。分子参数为 k·(m²−t)，分母参数为 l·n²。两处幂均作用于见证，两个欧拉函数值转入 ℚ 后求商。",
+      "dependencies": "使用 Mathlib 的 Nat.totient、整数转自然数及自然数到有理数的转换。",
+      "hypotheses": "k,l,m,n 与 m²−t 的正性确保两个欧拉函数输入均为正。",
+      "nonvacuity": "t=−1、k=l=1、m=n=1 给出 1。相同乘数取 m=n=2 给出 2。",
+      "quantifiers": "等式位于所选乘数、任意正有理数及其正整数见证的作用域内。",
+      "scope_and_credit": "第 15 页末问沿用 t=−1、k=l=1，只要求每个正整数 w 对应的 2 的 w 次幂可表示。固定乘数的全有理数表示蕴含末问。第 14 页问题 3.1 的 3、5 次幂作用于欧拉函数值，对应上游另一个目标。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d027ceca02f8fb289944dd785e6a305b21e1cdedbc0fcd8a70d9f151c32abe3f",
+  "repository": "lean4human/L4H-20261214-050047-AFF8-UniversalTotientQuotientsWithNonsquareShift",
+  "reviewer_operation": "site-review-elmo4JWgDFgT3w_DBwv2vNxGORGd7928hi5vb8ooHZU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第一版第 14 页末把第 15 页接续的问题引为受定理 1.2 启发的开放研究问题。第 15 页的开头问句、固定参数问句及幂次问句后紧接参考文献。开头问句单独给出位移、乘数、遍历的有理数和表示见证。引言第 1 页给定正整数定义域。以上材料足以固定闭合命题。原文第 2 页的定理 1.2 在第 6–7 页证明位移一对每组正乘数的覆盖。第 14 页问题 3.1 在固定提交 151c0ee11f92f0a002d8dd280aaff9240d1232ab 的 ZhangTotientQuotient.lean 第 757–761 行有完整上游声明与证明，其命题是 ∀ q>0，∃ m,n>0，q=φ(m²)³/φ(n²)⁵。本题给定材料中，问题 3.2 的三个问句均缺少可复用的完整证明或否证。",
+  "source_digest": "d9744e8576b56508ce20a3cb43eb90c9ec56c1631904c03dd24080445a96d62b",
+  "target_id": "proposition"
+}
