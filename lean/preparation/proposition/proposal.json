@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonsquare integer $t$,",
+      "id": "nonsquare-shift",
+      "lean_fragment": "∀ t : ℤ, (∀ a : ℤ, a ^ 2 ≠ t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist positive integers $k$ and $\\ell$ such that every positive rational number $q$",
+      "id": "fixed-multipliers",
+      "lean_fragment": "∃ k l : ℕ, 0 < k ∧ 0 < l ∧\n      ∀ q : ℚ, 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits positive integers $m,n$ with $m^2-t>0$",
+      "id": "positive-witnesses",
+      "lean_fragment": "∃ m n : ℕ, 0 < m ∧ 0 < n ∧ 0 < (m : ℤ) ^ 2 - t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$q = \\frac{\\varphi\\bigl(k(m^2-t)\\bigr)}{\\varphi(\\ell n^2)}.$$",
+      "id": "totient-quotient",
+      "lean_fragment": "q = (Nat.totient (k * Int.toNat ((m : ℤ) ^ 2 - t)) : ℚ) /\n              (Nat.totient (l * n ^ 2) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1235667867c92d01303694eb0b7b93558dcaa5ab",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether each nonsquare shift admits a pair of positive multipliers that works for every positive rational. The representation witnesses can vary with the rational. The statement makes the positive domain of the totient explicit.",
+      "credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li and Pingzhi Yuan posed the opening question on page fifteen of version one and established the shift-one result in Theorem One dot Two.",
+      "motivation": "The paper proves universal representation by totient quotients for shift one and asks how far that phenomenon extends across nonsquare integer shifts.",
+      "statement": "For every nonsquare integer $t$, do there exist positive integers $k$ and $\\ell$ such that every positive rational number $q$ admits positive integers $m,n$ with $m^2-t>0$ and\n\n$$q = \\frac{\\varphi\\bigl(k(m^2-t)\\bigr)}{\\varphi(\\ell n^2)}.$$\n\nThe pair $(k,\\ell)$ may depend on $t$ and must work for every $q$. The witnesses $m,n$ may depend on $q$.",
+      "title": "Universal totient quotients with a nonsquare shift"
+    },
+    "zh": {
+      "contribution": "冻结命题要求每个非平方位移配备一对对所有正有理数通用的正乘数。表示见证可以随有理数而变，并满足欧拉函数的正整数定义域。",
+      "credit": "Weilin Zhang、Fengyuan Chen、Hongjian Li、Pingzhi Yuan 在预印本第一版第十五页提出这一一般问句，并在定理一点二证明了位移为一的背景结果。",
+      "motivation": "论文证明位移为一时可用欧拉函数商表示全部正有理数，由此追问这一性质能否推广到任意非平方整数位移。",
+      "statement": "对于每个非平方整数 $t$，是否存在正整数 $k,\\ell$，使得每个正有理数 $q$ 都有正整数 $m,n$ 满足 $m^2-t>0$，且\n\n$$q = \\frac{\\varphi\\bigl(k(m^2-t)\\bigr)}{\\varphi(\\ell n^2)}.$$\n\n乘数对 $(k,\\ell)$ 可以依赖于 $t$，须对所有 $q$ 通用。表示所用的 $m,n$ 可以依赖于 $q$。",
+      "title": "非平方整数位移下欧拉函数商的普遍表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-050047-AFF8-UniversalTotientQuotientsWithNonsquareShift",
+  "review_scope": {
+    "boundary_cases": "所有负整数和正非平方整数均在 t 的范围内，零和正整数平方排除。t<0 时每个正 m 均满足移位正性。对正非平方 t，m²<t 的候选须排除，m²=t 已由非平方条件排除。允许 n=1，l>0 使 φ(l n²)>0。",
+    "correspondence": {
+      "conclusion": "每个合格的 t 存在一个正乘数对 k,l。用该对乘数，对每个 q>0 均存在合格的 m,n 满足 q=φ(k(m²−t))/φ(l n²)。",
+      "correspondence": "冻结 Lean 按 t、k 与 l、q、m 与 n 排列绑定量词。在 ℤ 内求 m²−t，经正值条件保障后用 Int.toNat 转为自然数。Nat.totient 两个结果均转换到 ℚ 后相除。冻结 README 的题面、定义和引文与实际发布请求英文对应字段逐字相符，中文题面和定义与同版管理内容逐字相符。",
+      "definitions": "第 1 页 source.txt 第 28–29 行将自然数定义为正整数，将欧拉函数定义于正整数。Lean 以 ℤ 中对所有平方根候选的否等判定非平方，以 Nat.totient 实现欧拉函数。",
+      "hypotheses": "t 为整数且无整数平方根。k,l,m,n 为正自然数，q 为正有理数。原文的正整数定义域要求 k(m²−t)>0，给定 k>0 时等价于 m²−t>0。",
+      "reviewer": "site-review-elmo4JWgDFgT3w_DBwv2vNxGORGd7928hi5vb8ooHZU",
+      "scope": "冻结范围为第 15 页开头的一般问句。第 895–899 行另问 t=−1 且 k=l=1 时是否覆盖所有 q>0。第 900–904 行沿用这组固定参数，另问每个正整数 w 的 2 的 w 次幂是否可表示，已用原 PDF 的上标排版核实。第 14 页问题 3.1 属于 Γ 的最大公因数为二的情形，问平方欧拉值的三次幂和五次幂能否覆盖所有正有理数。",
+      "source_statement": "固定 arXiv v1 第 15 页问题 3.2 开头，source.txt 第 888–893 行。原文为“Question 3.2. Let t be an integer which is not a square. Are there positive integer pairs\n(k, l) such that every positive rational number q can be written in the form”，随后是欧拉函数商和 m,n 属于自然数的条件。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。语义对应依赖 Nat.totient 的正整数定义、有理数除法和 Int.toNat 在非负整数上的保值性质。原文定理一点二和上游问题三点一的声明提供背景。KaTeX 0.19.1 对实际发布请求、发布响应和同版管理内容分别渲染 37 处，均为零错误和零警告。英文题面 12 处、中文题面 11 处是因为中文将两乘数写入同一行内公式，两种假设各 7 处，显示等式逐字一致。",
+    "domains": "t 和平方根候选 a 均为整数。Lean 的自然数变量 k,l,m,n 分别有严格正性约束，对应原文约定。q 属于 ℚ 且 q>0。分子移位先在整数中计算，分子与分母的欧拉函数参数均为正自然数。",
+    "nonvacuity": "t=−1 与 t=2 都满足非平方条件。对任意固定 t，m=|t|+1 使 m²−t>0。 t=−1 时取 k=l=m=n=1 可得 q=φ(2)/φ(1)=1，取 k=l=1、m=n=2 可得 q=φ(5)/φ(4)=2。这些实例展示了域和等式可同时满足。",
+    "preparer": "site-publication-1235667867c92d01303694eb0b7b93558dcaa5ab",
+    "reviewer": "site-review-elmo4JWgDFgT3w_DBwv2vNxGORGd7928hi5vb8ooHZU",
+    "source_sha256": "d9744e8576b56508ce20a3cb43eb90c9ec56c1631904c03dd24080445a96d62b",
+    "target_digest": "f44554da18901f2366bb52a42738ba22e7555e5ad863ab9bd93f9e20c6bf6e5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weilin Zhang",
+      "Fengyuan Chen",
+      "Hongjian Li",
+      "Pingzhi Yuan"
+    ],
+    "locator": "Section Three, page fifteen, opening question of Question Three dot Two.",
+    "path": "README.md",
+    "prior_credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li and Pingzhi Yuan posed the general nonsquare shift question. Their Theorem One dot Two proves universal representation for the shift one and every pair of positive multipliers.",
+    "revision": "1235667867c92d01303694eb0b7b93558dcaa5ab",
+    "sha256": "d9744e8576b56508ce20a3cb43eb90c9ec56c1631904c03dd24080445a96d62b"
+  },
+  "source_digest": "d9744e8576b56508ce20a3cb43eb90c9ec56c1631904c03dd24080445a96d62b",
+  "sources": {
+    "README.md": {
+      "sha256": "d9744e8576b56508ce20a3cb43eb90c9ec56c1631904c03dd24080445a96d62b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℤ, (∀ a : ℤ, a ^ 2 ≠ t) →\n    ∃ k l : ℕ, 0 < k ∧ 0 < l ∧\n      ∀ q : ℚ, 0 < q →\n        ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ 0 < (m : ℤ) ^ 2 - t ∧\n          q = (Nat.totient (k * Int.toNat ((m : ℤ) ^ 2 - t)) : ℚ) /\n              (Nat.totient (l * n ^ 2) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f44554da18901f2366bb52a42738ba22e7555e5ad863ab9bd93f9e20c6bf6e5a"
+  },
+  "target_id": "proposition"
+}
